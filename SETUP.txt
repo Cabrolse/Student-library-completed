@@ -1,0 +1,133 @@
+STUDENT LIBRARY — SETUP GUIDE
+============================
+
+A refreshed PHP/MySQL website for finding and reserving library books.
+The design uses a warm paper background, clear typography, colourful book
+artwork and a focused workspace layout inspired by Feel-Good Productivity.
+
+INSTALL THE UPDATED WEBSITE
+--------------------------
+
+1. Make a backup first.
+   Copy your existing website folder somewhere safe. In phpMyAdmin, select
+   your existing database and use Export to save a database backup as SQL.
+   Keep both backups until you have checked the updated website.
+
+2. Extract the downloaded ZIP.
+   Open the student-library folder inside the extracted files.
+
+3. Copy the project files together.
+   Put the PHP files and the complete includes and assets folders into your
+   existing pages directory. For example:
+
+   C:\xampp\htdocs\student-library-website\pages
+
+   The resulting layout should include:
+
+   pages\login.php
+   pages\signup.php
+   pages\index.php
+   pages\my_reservations.php
+   pages\reserve.php
+   pages\unreserve.php
+   pages\logout.php
+   pages\welcome.php
+   pages\connection.php
+   pages\includes\app.php
+   pages\includes\ui.php
+   pages\includes\catalogue.php
+   pages\assets\style.css
+   pages\assets\app.js
+   pages\assets\favicon.svg
+
+   Copying only the PHP files will leave the website without its shared
+   layout, styling and interactive controls. Preserve the folder names.
+
+4. Keep your working database connection.
+   The supplied connection.php is the original uploaded file, unchanged.
+   If your computer already has a working connection.php with different
+   settings, keep that working version. Check that it selects your existing
+   student library database. Do not share its credentials publicly.
+
+5. Start your local server.
+   Open the XAMPP control panel and start Apache and MySQL. Use PHP 8.x with
+   the mysqli and mysqlnd extensions. A standard compatible XAMPP setup
+   provides the PHP database support this project expects.
+
+6. Open the website through localhost.
+   Visit:
+
+   http://localhost/student-library-website/pages/login.php
+
+   Adjust the folder names in the URL if yours are different. Open PHP pages
+   through Apache rather than double-clicking them in your file manager.
+
+YOUR EXISTING DATABASE
+----------------------
+
+The website reuses the tables already referenced by your uploaded PHP:
+users, books, category and reservations. Existing accounts, password hashes,
+book records and reservations remain in your database.
+
+No database migration, import or reset is part of this update. Do not create
+a second empty database or replace your existing data to install the design.
+Reservation actions still update book availability and the reservations
+table together. Cancelling marks your own active reservation as returned.
+
+WHAT CHANGED
+------------
+
+- Shared navigation, page layout, CSS and JavaScript across the website.
+- Clearer catalogue search, category and availability filters, and sorting.
+- Search and filter choices remain in place when changing pages.
+- Book cards, readable availability labels and a dedicated reservations page.
+- Clear feedback after account and reservation actions, plus empty states.
+- Responsive layouts, visible keyboard focus and labelled form controls.
+- Password visibility buttons and field-specific signup validation.
+- Active and past reservations, with confirmation before cancelling a book.
+- A 25/45-minute focus timer that keeps its progress between pages.
+- Protected form actions and session handling, with safer reservation updates.
+
+The original signup rules are retained: passwords must be exactly six
+characters, and mobile numbers must contain ten digits without spaces.
+For a public deployment, remove the six-character upper limit and adopt a
+stronger password policy.
+
+welcome.php now redirects into the normal login/catalogue flow.
+tempCodeRunnerFile.php is an editor scratch file and is excluded; do not
+deploy an old copy as part of the website.
+
+DESIGN PREVIEW AND VERIFICATION
+------------------------------
+
+The separate preview.html is a design preview with illustrative sample data.
+It does not sign in to a real account or connect to your MySQL database.
+Use the PHP website through localhost for real accounts and reservations.
+
+PHP syntax and behaviour in an isolated test fixture were checked. Your
+actual MySQL database was not available for verification. Run the checklist
+below against your own database before relying on the updated website.
+
+QUICK LOCAL CHECKLIST
+--------------------
+
+1. Sign up with a test account, then log in. Check that errors explain any
+   missing information and that an existing account can still log in.
+2. Search for a known title and author. Also try a search with no results.
+3. Change the category and availability filters; clear them to see all books.
+4. Change pages while filters are selected. Check that those filters remain.
+5. Reserve an available book. Confirm the success message, changed status
+   and its appearance under My reservations.
+6. Cancel that reservation. Confirm it leaves your active reservations and
+   becomes available in the catalogue again.
+7. Log out. Try opening the catalogue directly and confirm login is required.
+
+If the page looks unstyled, check the includes/assets folder locations and
+refresh with Ctrl+F5. If database actions fail, check connection.php and the
+PHP/Apache error logs; keep detailed errors out of the public interface.
+
+PERSONALISE THE DESIGN
+----------------------
+
+Open assets/style.css and find the :root section to adjust the shared colours
+and design variables. Common page structure lives in includes/ui.php.
